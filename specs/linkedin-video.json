@@ -1,0 +1,25 @@
+{
+  "id": "linkedin-video",
+  "platform": "LinkedIn",
+  "name": "Video ad",
+  "doubleWidth": [],
+  "dynamicText": false,
+  "fields": {
+    "introductory_text": {
+      "column": "introductory_text",
+      "min": 0,
+      "recommendedLength": 150,
+      "maxLength": 3000
+    },
+    "headline": { "column": "headline", "min": 0, "recommendedLength": 70, "maxLength": 200 }
+  },
+  "rules": [],
+  "sources": [
+    {
+      "url": "https://www.linkedin.com/help/lms/answer/85306",
+      "covers": "Introductory text and headline: recommended and maximum length",
+      "checkedOn": "2026-12-26",
+      "status": "needs-confirmation"
+    }
+  ]
+}

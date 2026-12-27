@@ -1,0 +1,27 @@
+{
+  "id": "google-rsa",
+  "platform": "Google Ads",
+  "name": "Responsive search ad",
+  "doubleWidth": ["cjk"],
+  "dynamicText": true,
+  "fields": {
+    "headlines": { "column": "headline", "min": 3, "max": 15, "maxLength": 30 },
+    "descriptions": { "column": "description", "min": 2, "max": 4, "maxLength": 90 },
+    "paths": { "column": "path", "min": 0, "max": 2, "maxLength": 15 }
+  },
+  "rules": ["duplicate", "phone-number", "repeated-punctuation"],
+  "sources": [
+    {
+      "url": "https://support.google.com/google-ads/answer/7684791",
+      "covers": "Number of headlines and descriptions, all lengths, double-width characters",
+      "checkedOn": "2026-12-26",
+      "status": "verified"
+    },
+    {
+      "url": "https://support.google.com/adspolicy/answer/6021546",
+      "covers": "Editorial rules: phone numbers, punctuation, repeated text",
+      "checkedOn": "2026-12-10",
+      "status": "verified"
+    }
+  ]
+}

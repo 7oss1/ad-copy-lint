@@ -1,0 +1,21 @@
+{
+  "id": "microsoft-rsa",
+  "platform": "Microsoft Advertising",
+  "name": "Responsive search ad",
+  "doubleWidth": ["cjk", "emoji"],
+  "dynamicText": true,
+  "fields": {
+    "headlines": { "column": "headline", "min": 3, "max": 15, "maxLength": 30, "forbidden": ["\n"] },
+    "descriptions": { "column": "description", "min": 2, "max": 4, "maxLength": 90, "forbidden": ["\n"] },
+    "paths": { "column": "path", "min": 0, "max": 2, "maxLength": 15, "forbidden": ["/", "\n"] }
+  },
+  "rules": ["duplicate"],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad",
+      "covers": "Number and length of every field, forbidden characters, double-width characters and emoji",
+      "checkedOn": "2026-12-26",
+      "status": "verified"
+    }
+  ]
+}

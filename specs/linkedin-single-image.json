@@ -1,0 +1,31 @@
+{
+  "id": "linkedin-single-image",
+  "platform": "LinkedIn",
+  "name": "Single image ad",
+  "doubleWidth": [],
+  "dynamicText": false,
+  "fields": {
+    "introductory_text": {
+      "column": "introductory_text",
+      "min": 0,
+      "recommendedLength": 150,
+      "maxLength": 3000
+    },
+    "headline": { "column": "headline", "min": 0, "recommendedLength": 70 }
+  },
+  "rules": [],
+  "sources": [
+    {
+      "url": "https://www.linkedin.com/help/lms/answer/a426534",
+      "covers": "Introductory text: recommended and maximum length",
+      "checkedOn": "2026-12-26",
+      "status": "needs-confirmation"
+    },
+    {
+      "url": "https://business.linkedin.com/advertise/ads/sponsored-content/single-image-ads-specs",
+      "covers": "Headline: recommended length",
+      "checkedOn": "2026-12-26",
+      "status": "needs-confirmation"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: A limit is wrong or out of date
+description: رقم غلط أو قديم
+labels: [data]
+body:
+  - type: input
+    id: format
+    attributes:
+      label: Format and field
+      placeholder: google-rsa, headlines
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Correct value
+      placeholder: 30 characters
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official page
+      description: If you saw it inside the ad manager and there is no page, say so and add a screenshot below.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

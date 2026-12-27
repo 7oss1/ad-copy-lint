@@ -1,0 +1,58 @@
+{
+  "name": "ad-copy-lint",
+  "version": "0.1.0",
+  "description": "Check ad copy against the text limits of Google Ads, Microsoft Advertising, Meta, LinkedIn and TikTok before you upload it. Every limit links to its official source.",
+  "license": "MIT",
+  "homepage": "https://github.com/7oss1/ad-copy-lint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7oss1/ad-copy-lint.git"
+  },
+  "bugs": "https://github.com/7oss1/ad-copy-lint/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ad-copy-lint": "src/cli.js"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./specs/*.json": "./specs/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "specs",
+    "README.ar.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-formats.js",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "ads",
+    "ad-copy",
+    "google-ads",
+    "microsoft-advertising",
+    "meta-ads",
+    "facebook-ads",
+    "linkedin-ads",
+    "tiktok-ads",
+    "responsive-search-ads",
+    "performance-max",
+    "character-limit",
+    "marketing",
+    "arabic",
+    "lint",
+    "cli"
+  ]
+}

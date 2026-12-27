@@ -1,0 +1,20 @@
+{
+  "id": "meta-feed-image",
+  "platform": "Meta",
+  "name": "Facebook Feed image ad",
+  "doubleWidth": [],
+  "dynamicText": false,
+  "fields": {
+    "primary_text": { "column": "primary_text", "min": 0, "recommendedLength": 150 },
+    "headline": { "column": "headline", "min": 0, "recommendedLength": 27 }
+  },
+  "rules": [],
+  "sources": [
+    {
+      "url": "https://www.facebook.com/business/ads-guide/update/image",
+      "covers": "Recommended lengths. Meta lists these as recommendations, not hard limits",
+      "checkedOn": "2026-12-26",
+      "status": "verified"
+    }
+  ]
+}

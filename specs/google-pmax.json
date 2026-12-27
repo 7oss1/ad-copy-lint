@@ -1,0 +1,34 @@
+{
+  "id": "google-pmax",
+  "platform": "Google Ads",
+  "name": "Performance Max text assets",
+  "doubleWidth": ["cjk"],
+  "dynamicText": false,
+  "fields": {
+    "headlines": {
+      "column": "headline",
+      "min": 3,
+      "max": 15,
+      "maxLength": 30,
+      "atLeastOneWithin": 15
+    },
+    "long_headlines": { "column": "long_headline", "min": 1, "max": 5, "maxLength": 90 },
+    "descriptions": { "column": "description", "min": 2, "max": 5, "maxLength": 90 },
+    "business_name": { "column": "business_name", "min": 1, "max": 1, "maxLength": 25 }
+  },
+  "rules": ["duplicate", "phone-number", "repeated-punctuation"],
+  "sources": [
+    {
+      "url": "https://support.google.com/google-ads/answer/14528373",
+      "covers": "Number and length of every text asset, double-width characters",
+      "checkedOn": "2026-12-04",
+      "status": "verified"
+    },
+    {
+      "url": "https://support.google.com/adspolicy/answer/6021546",
+      "covers": "Editorial rules: phone numbers, punctuation, repeated text",
+      "checkedOn": "2026-12-10",
+      "status": "verified"
+    }
+  ]
+}

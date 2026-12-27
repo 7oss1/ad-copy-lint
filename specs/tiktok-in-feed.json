@@ -1,0 +1,31 @@
+{
+  "id": "tiktok-in-feed",
+  "platform": "TikTok",
+  "name": "In-feed ad (non-Spark)",
+  "doubleWidth": ["cjk"],
+  "dynamicText": false,
+  "fields": {
+    "caption": {
+      "column": "caption",
+      "min": 0,
+      "recommendedLength": 100,
+      "unsupported": ["@", "#"]
+    },
+    "account_name": { "column": "account_name", "min": 0, "max": 1, "maxLength": 20 }
+  },
+  "rules": [],
+  "sources": [
+    {
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+      "covers": "Account name length, characters that captions do not support",
+      "checkedOn": "2026-12-11",
+      "status": "verified"
+    },
+    {
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency",
+      "covers": "Suggested caption length: 100 characters, or 50 in Chinese, Japanese and Korean",
+      "checkedOn": "2026-12-26",
+      "status": "needs-confirmation"
+    }
+  ]
+}

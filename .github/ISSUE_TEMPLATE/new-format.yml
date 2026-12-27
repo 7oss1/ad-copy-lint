@@ -1,0 +1,27 @@
+name: Add a platform or ad format
+description: منصة أو نوع إعلان ناقص
+labels: [new format]
+body:
+  - type: input
+    id: format
+    attributes:
+      label: Platform and ad format
+      placeholder: Snapchat, single image ad
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official specifications
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Text fields and their limits
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to add it myself
