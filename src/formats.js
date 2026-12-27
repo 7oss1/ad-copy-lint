@@ -163,8 +163,8 @@ export const formats = [
       {
         "url": "https://www.linkedin.com/help/lms/answer/85306",
         "covers": "Introductory text and headline: recommended and maximum length",
-        "checkedOn": "2026-12-26",
-        "status": "needs-confirmation"
+        "checkedOn": "2026-12-27",
+        "status": "verified"
       }
     ]
   },
