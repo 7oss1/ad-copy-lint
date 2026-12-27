@@ -1,4 +1,4 @@
-import { countCharacters, resolveDynamicText } from './count.js';
+import { countCharacters, hasEmoji, resolveDynamicText } from './count.js';
 import { formats } from './formats.js';
 
 export { countCharacters, formats };
@@ -120,6 +120,7 @@ function lintText({ format, field, spec, text, index, add }) {
   for (const char of spec.forbidden ?? []) {
     if (text.includes(char)) add('error', 'forbidden-character', `must not contain ${shown(char)}`, where);
   }
+  if (spec.noEmoji && hasEmoji(text)) add('error', 'forbidden-character', 'must not contain emoji', where);
   for (const char of spec.unsupported ?? []) {
     if (text.includes(char)) add('warning', 'unsupported-character', `${shown(char)} does not work here`, where);
   }

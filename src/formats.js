@@ -255,11 +255,16 @@ export const formats = [
       "cjk"
     ],
     "dynamicText": false,
+    "ignoreOuterSpaces": true,
     "fields": {
       "caption": {
         "column": "caption",
         "min": 0,
         "recommendedLength": 100,
+        "forbidden": [
+          "{",
+          "}"
+        ],
         "unsupported": [
           "@",
           "#"
@@ -269,7 +274,12 @@ export const formats = [
         "column": "account_name",
         "min": 0,
         "max": 1,
-        "maxLength": 20
+        "maxLength": 20,
+        "forbidden": [
+          "{",
+          "}"
+        ],
+        "noEmoji": true
       }
     },
     "rules": [],
@@ -282,7 +292,7 @@ export const formats = [
       },
       {
         "url": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency",
-        "covers": "Suggested caption length: 100 characters, or 50 in Chinese, Japanese and Korean",
+        "covers": "Non-Spark captions: suggested length (100, or 50 in Chinese, Japanese and Korean) and braces. Account name: emoji and braces. How spaces are counted",
         "checkedOn": "2026-12-26",
         "status": "needs-confirmation"
       }

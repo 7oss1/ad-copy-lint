@@ -48,6 +48,7 @@ export interface FieldSpec {
   atLeastOneWithin?: number;
   forbidden?: string[];
   unsupported?: string[];
+  noEmoji?: boolean;
 }
 
 export interface Source {
@@ -63,6 +64,7 @@ export interface Format {
   name: string;
   doubleWidth: DoubleWidth[];
   dynamicText: boolean;
+  ignoreOuterSpaces?: boolean;
   fields: Record<string, FieldSpec>;
   rules: string[];
   sources: Source[];
@@ -72,4 +74,4 @@ export const formats: Format[];
 export function getFormat(id: string): Format | undefined;
 export function lintAd(ad: Ad): Issue[];
 export function lintAds(ads: Ad[]): { ad: Ad; issues: Issue[] }[];
-export function countCharacters(text: string, options?: { doubleWidth?: DoubleWidth[] }): number;
+export function countCharacters(text: string, options?: { doubleWidth?: DoubleWidth[]; ignoreOuterSpaces?: boolean }): number;

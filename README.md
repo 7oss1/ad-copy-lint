@@ -87,6 +87,7 @@ A clean result does not mean the platform will approve the ad. Policy review is 
 
 - Each Unicode character counts as one. Arabic vowel marks count too.
 - Chinese, Japanese and Korean characters count as two on Google, Microsoft and TikTok.
+- Spaces at the start and end do not count on TikTok.
 - Emoji count as two on Microsoft. An emoji built from several characters, such as a family, counts each part, so the result can be higher than the platform's.
 - `{KeyWord:Default text}` counts as its default text. A countdown is not counted, and you get a warning.
 

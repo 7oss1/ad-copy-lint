@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- TikTok: braces are reported as errors, and so are emoji in the account name. Spaces at the start and end are no longer counted.
+- Microsoft: symbols such as ® and ™ count as one character, not two.
+
 ## 0.1.0
 
 First version.

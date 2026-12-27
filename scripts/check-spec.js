@@ -1,9 +1,10 @@
 const RULES = ['duplicate', 'phone-number', 'repeated-punctuation'];
 const DOUBLE_WIDTH = ['cjk', 'emoji'];
 const STATUSES = ['verified', 'needs-confirmation'];
-const TOP_KEYS = ['id', 'platform', 'name', 'doubleWidth', 'dynamicText', 'fields', 'rules', 'sources'];
+const TOP_KEYS = ['id', 'platform', 'name', 'doubleWidth', 'dynamicText', 'ignoreOuterSpaces', 'fields', 'rules', 'sources'];
 const FIELD_KEYS = [
   'column', 'min', 'max', 'maxLength', 'recommendedLength', 'atLeastOneWithin', 'forbidden', 'unsupported',
+  'noEmoji',
 ];
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
@@ -23,6 +24,7 @@ export function checkSpec(spec, fileName) {
   need(isText(spec.platform), 'platform is missing');
   need(isText(spec.name), 'name is missing');
   need(typeof spec.dynamicText === 'boolean', 'dynamicText must be true or false');
+  need([undefined, true, false].includes(spec.ignoreOuterSpaces), 'ignoreOuterSpaces must be true or false');
   need(
     Array.isArray(spec.doubleWidth) && spec.doubleWidth.every((d) => DOUBLE_WIDTH.includes(d)),
     `doubleWidth must be a list using only: ${DOUBLE_WIDTH.join(', ')}`,
@@ -50,6 +52,7 @@ export function checkSpec(spec, fileName) {
       field.maxLength === undefined || field.recommendedLength === undefined || field.recommendedLength <= field.maxLength,
       `${name}: recommendedLength is larger than maxLength`,
     );
+    need([undefined, true, false].includes(field.noEmoji), `${name}: noEmoji must be true or false`);
     for (const key of ['forbidden', 'unsupported']) {
       need(field[key] === undefined || isCharList(field[key]), `${name}: ${key} must be a list of characters`);
     }

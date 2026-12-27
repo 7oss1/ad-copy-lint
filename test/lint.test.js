@@ -110,6 +110,25 @@ test('TikTok captions warn about hashtags and mentions', () => {
   assert.deepEqual(rules({ format: 'tiktok-in-feed', caption: 'New bags #cairo' }), ['unsupported-character']);
 });
 
+test('TikTok rejects braces everywhere and emoji in the account name', () => {
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', caption: 'New {bags} 🎁' }), ['forbidden-character', 'forbidden-character']);
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', account_name: 'Bags 🎁' }), ['forbidden-character']);
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', account_name: 'Bags®' }), []);
+});
+
+test('TikTok does not count spaces at the start and end', () => {
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', account_name: `  ${'a'.repeat(20)}  ` }), []);
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', account_name: `${'a'.repeat(10)} ${'a'.repeat(10)}` }), ['too-long']);
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', caption: '字'.repeat(50) }), []);
+  assert.deepEqual(rules({ format: 'tiktok-in-feed', caption: '字'.repeat(51) }), ['over-recommended']);
+});
+
+test('trademark symbols are not emoji unless shown as one', () => {
+  assert.equal(countCharacters('®™©', { doubleWidth: ['emoji'] }), 3);
+  assert.equal(countCharacters('🎁', { doubleWidth: ['emoji'] }), 2);
+  assert.equal(countCharacters('❤\uFE0F', { doubleWidth: ['emoji'] }), 3);
+});
+
 test('a misspelled field is reported instead of being skipped', () => {
   const issues = lintAd(google({ headline: ['One'] }));
   assert.equal(issues[0].rule, 'unknown-field');

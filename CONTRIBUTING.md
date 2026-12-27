@@ -20,6 +20,7 @@ Copy the closest file in `specs`, rename it to the new id and fill it in:
 | `id` | Same as the file name, for example `tiktok-in-feed` |
 | `doubleWidth` | What counts as two characters: `cjk`, `emoji`, or an empty list |
 | `dynamicText` | `true` if the platform supports `{KeyWord:Default}` |
+| `ignoreOuterSpaces` | `true` if spaces at the start and end are not counted. Optional |
 | `fields` | One entry per text field |
 | `rules` | Extra checks: `duplicate`, `phone-number`, `repeated-punctuation` |
 | `sources` | Official pages, what each one covers and when you read it |
@@ -34,6 +35,7 @@ For each field:
 | `recommendedLength` | Suggested length. Going over it is a warning |
 | `atLeastOneWithin` | At least one text must be this short |
 | `forbidden`, `unsupported` | Characters that give an error or a warning |
+| `noEmoji` | `true` if emoji are not accepted |
 
 Two rules keep the data useful:
 
